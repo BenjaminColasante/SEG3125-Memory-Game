@@ -347,12 +347,12 @@ function App() {
       <Container fluid="lg" className="py-4 py-lg-5">
         {showSetupScreen ? (
           <Row className="justify-content-center">
-            <Col lg={8} xl={7}>
+            <Col lg={10} xl={9}>
               <section className="control-panel" aria-labelledby="game-title">
                 <Badge bg="light" text="dark" className="mb-3">
                   Sequence memory
                 </Badge>
-                <h1 id="game-title">Memory Trail</h1>
+                <h1 id="game-title">Trail Tracker</h1>
                 <p className="lead-copy">
                   Watch the lit path, then tap the same positions in the same order.
                 </p>
@@ -377,18 +377,18 @@ function App() {
                 {setupPage === 'instructions' ? (
                   <section className="instructions-panel" aria-labelledby="instructions-title">
                     <h2 id="instructions-title">How to play</h2>
-                    <ol>
+                    <ol className="instruction-steps">
                       <li>Choose a difficulty, visual theme, miss rule, and sound setting.</li>
                       <li>Press Start game and watch the tiles light up one at a time.</li>
                       <li>Select the same tiles in the same order after the trail disappears.</li>
                       <li>Finish a round to add one more tile to the next trail.</li>
                     </ol>
                     <div className="instruction-notes">
-                      <div>
+                      <div className="instruction-note">
                         <strong>Lives mode</strong>
                         <span>A wrong tile costs one life and restarts the trail.</span>
                       </div>
-                      <div>
+                      <div className="instruction-note">
                         <strong>Sudden round</strong>
                         <span>A wrong tile immediately resets the round.</span>
                       </div>
@@ -399,7 +399,7 @@ function App() {
                     <Form className="settings">
                       <Form.Group className="mb-4" controlId="difficulty">
                         <Form.Label>Difficulty</Form.Label>
-                        <Stack gap={2}>
+                        <div className="difficulty-options">
                           {difficulties.map((option) => (
                             <Button
                               key={option.id}
@@ -412,10 +412,10 @@ function App() {
                               <small>{option.description}</small>
                             </Button>
                           ))}
-                        </Stack>
+                        </div>
                       </Form.Group>
 
-                      <Form.Group className="mb-4" controlId="theme">
+                      <Form.Group className="theme-setting mb-4" controlId="theme">
                         <Form.Label>Visual theme</Form.Label>
                         <ButtonGroup className="theme-picker" aria-label="Visual theme">
                           {themes.map((option) => (
@@ -436,7 +436,7 @@ function App() {
                         </ButtonGroup>
                       </Form.Group>
 
-                      <Form.Group className="mb-4" controlId="mode">
+                      <Form.Group controlId="mode">
                         <Form.Label>Miss rule</Form.Label>
                         <div className="mode-options">
                           {modes.map((option) => (
@@ -458,13 +458,15 @@ function App() {
                         </div>
                       </Form.Group>
 
-                      <Form.Check
-                        type="switch"
-                        id="sound"
-                        label="Sound feedback"
-                        checked={soundIsOn}
-                        onChange={(event) => setSoundIsOn(event.target.checked)}
-                      />
+                      <div className="sound-setting mt-4">
+                        <Form.Check
+                          type="switch"
+                          id="sound"
+                          label="Sound feedback"
+                          checked={soundIsOn}
+                          onChange={(event) => setSoundIsOn(event.target.checked)}
+                        />
+                      </div>
                     </Form>
 
                     <Button type="button" size="lg" className="mt-4 w-100" onClick={startGame}>
@@ -478,24 +480,24 @@ function App() {
         ) : (
           <Row className="justify-content-center">
             <Col xl={9}>
-              <section className="game-stage" aria-label="Memory Trail board">
+              <section className="game-stage" aria-label="Trail Tracker board">
                 {gameState !== 'gameOver' && (
                   <>
                     <div className="game-top-bar">
                       <div className="status-bar">
-                        <div>
+                        <div className="status-item">
                           <span className="stat-label">Round</span>
                           <strong>{round}</strong>
                         </div>
-                        <div>
+                        <div className="status-item">
                           <span className="stat-label">Trail</span>
                           <strong>{trail.length || difficulty.startLength}</strong>
                         </div>
-                        <div>
+                        <div className="status-item">
                           <span className="stat-label">Lives</span>
                           <strong>{mode === 'sudden' ? 'Round' : lives}</strong>
                         </div>
-                        <div>
+                        <div className="status-item">
                           <span className="stat-label">Best</span>
                           <strong>{bestScore}</strong>
                         </div>
@@ -562,6 +564,23 @@ function App() {
                       <div className="result-box">
                         <span>Reached round</span>
                         <strong>{round}</strong>
+                      </div>
+                    </div>
+                    <div className="run-details">
+                      <span className="run-details-title">Run details</span>
+                      <div className="run-summary">
+                        <div className="run-item run-item-first">
+                          <span>Difficulty</span>
+                          <strong>{difficulty.label}</strong>
+                        </div>
+                        <div className="run-item run-item-border">
+                          <span>Mode</span>
+                          <strong>{mode === 'lives' ? 'Lives' : 'Sudden round'}</strong>
+                        </div>
+                        <div className="run-item run-item-border">
+                          <span>Longest trail</span>
+                          <strong>{trail.length}</strong>
+                        </div>
                       </div>
                     </div>
                     <Stack direction="horizontal" gap={2} className="result-buttons">
